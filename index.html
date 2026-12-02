@@ -9,45 +9,85 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- Google Fonts: Inter & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg-color: #fbf7f0;
+            --text-color: #333333;
+            --text-muted: #6e6c67;
+            --accent-color: #b5651d;
+            --border-color: #e6dfd5;
+            --card-bg: #f4efe6;
+        }
+
+        html.dark {
+            --bg-color: #1c1c1e;
+            --text-color: #e5e5e7;
+            --text-muted: #98989d;
+            --accent-color: #d98236;
+            --border-color: #2c2c2e;
+            --card-bg: #252528;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #222222;
-            background-color: #ffffff;
-            line-height: 1.6;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.68;
+            font-weight: 300;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         a {
-            color: #0056b3;
-            text-decoration: none;
+            color: var(--text-color);
+            text-decoration: underline;
+            text-decoration-color: #a39e93;
+            text-underline-offset: 3px;
+            transition: color 0.15s ease, text-decoration-color 0.15s ease;
         }
 
         a:hover {
-            text-decoration: underline;
-            color: #003d82;
+            color: var(--accent-color);
+            text-decoration-color: var(--accent-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color);
         }
 
         .academic-heading {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #111111;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 0.3rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.4rem;
+            margin-top: 2.75rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.01em;
         }
 
         .tech-tag {
             display: inline-block;
-            background-color: #f3f4f6;
-            color: #374151;
+            background-color: var(--card-bg);
+            color: var(--text-color);
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            padding: 0.15rem 0.5rem;
+            font-size: 0.8rem;
+            padding: 0.15rem 0.55rem;
             border-radius: 4px;
-            border: 1px solid #e5e7eb;
-            margin-right: 0.3rem;
-            margin-bottom: 0.4rem;
+            border: 1px solid var(--border-color);
+            margin-right: 0.35rem;
+            margin-bottom: 0.45rem;
         }
 
         html {
@@ -56,164 +96,180 @@
     </style>
 </head>
 
-<body class="p-4 sm:p-8 md:p-12">
+<body class="antialiased selection:bg-[#b5651d]/20">
 
-    <main class="max-w-[850px] mx-auto bg-white">
+    <!-- TOP NAVIGATION BAR (al-folio style) -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-color)]/90 border-b border-[var(--border-color)]">
+        <div class="max-w-[820px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-end gap-5 sm:gap-6 text-sm">
+            <a href="#about" class="nav-link active">about</a>
+            <a href="#research" class="nav-link">research</a>
+            <a href="#writing" class="nav-link">writing</a>
+            <a href="#education" class="nav-link">education</a>
+            <a href="#experience" class="nav-link">experience</a>
 
-        <!-- HEADER SECTION -->
+            <!-- Ctrl+K Search Trigger -->
+            <button id="search-btn" type="button" class="flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent-color)] transition-colors cursor-pointer" title="Search page">
+                <span class="font-mono">ctrl k</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+            </button>
 
-        <header class="flex flex-col-reverse md:flex-row justify-between items-start gap-8 mb-8">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" type="button" class="text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors cursor-pointer" title="Toggle theme" aria-label="Toggle dark mode">
+                <!-- Sun icon (shown in dark mode) -->
+                <svg id="sun-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                </svg>
+                <!-- Moon/Sun-dot icon (shown in light mode) -->
+                <svg id="moon-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
 
-            <div class="flex-1">
+    <main id="about" class="max-w-[820px] mx-auto px-5 sm:px-8 pt-10 pb-16">
 
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-2">
-                    Arafat Rahman Takim
+        <!-- HERO / ABOUT SECTION -->
+        <header class="mb-10">
+            <!-- Name & Subtitle -->
+            <div class="mb-7">
+                <h1 class="text-3xl sm:text-[2.5rem] tracking-tight text-[var(--text-color)] leading-tight">
+                    <span class="font-bold">Arafat</span> <span class="font-light">Rahman Takim</span>
                 </h1>
-
-                <p class="text-gray-700 text-base leading-relaxed mb-3">
-                    2nd-year Undergraduate Student,
-                    <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">
-                        Department of Computer Science & Engineering (CSE)
-                    </a>
-                    <br>
-
-                    <span class="font-medium text-gray-800">
-                        University of Dhaka (CSEDU)
-                    </span>
-                    <br>
-
-                    <span class="text-gray-600 text-sm">
-                        Location: Mirpur, Dhaka, Bangladesh
-                    </span>
+                <p class="text-sm text-[var(--text-muted)] mt-1 font-normal">
+                    Undergraduate Student, <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">Computer Science &amp; Engineering</a>, University of Dhaka
                 </p>
+            </div>
 
-                <p class="text-gray-800 text-sm leading-relaxed mb-5">
-                    I am a 2nd-year Computer Science & Engineering student at the University of Dhaka, working toward a career in <strong>robot learning</strong> and <strong>Physical AI</strong>. My overarching goal is to help make intelligent robots robust, affordable, and accessible, so they can take over dangerous and physically harmful work and reach markets that usually get left out.
-                </p>
-
-                <!-- ACADEMIC LINKS -->
-
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
-
-                    <span class="text-gray-500 font-semibold">Follow:</span>
-
-                    <a href="mailto:arafattakim2@gmail.com">Email</a>
-
-                    <span class="text-gray-300">/</span>
-
-                    <a href="https://www.linkedin.com/in/arafatrahmantakim/" target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                    </a>
-
-                    <span class="text-gray-300">/</span>
-
-                    <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer">
-                        Medium
-                    </a>
-
-                    <span class="text-gray-300">/</span>
-
-                    <a href="https://arafatrahmantakim.carrd.co/" target="_blank" rel="noopener noreferrer">
-                        Personal Site
-                    </a>
-
-                    <span class="text-gray-300">/</span>
-
-                    <a href="https://codeforces.com/profile/ArafatTakim" target="_blank" rel="noopener noreferrer">
-                        Codeforces
-                    </a>
-
-                    <span class="text-gray-300">/</span>
-
-                    <a href="https://github.com/ArafatTakim" target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-
+            <!-- Two-Column Bio + Right-Floated Profile Photo -->
+            <div class="clearfix">
+                <!-- Right Profile Card -->
+                <div class="w-48 sm:w-56 mx-auto mb-6 sm:float-right sm:ml-8 sm:mb-4">
+                    <div class="overflow-hidden rounded shadow-sm border border-[var(--border-color)] bg-[var(--card-bg)] aspect-[4/4.6]">
+                        <img
+                            src="profile.png"
+                            alt="Arafat Rahman Takim"
+                            class="w-full h-full object-cover object-top"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="mt-2.5 text-[11.5px] leading-snug text-[var(--text-muted)] font-mono">
+                        Dept. of CSE, University of Dhaka<br>
+                        Mirpur, Dhaka, Bangladesh
+                    </div>
                 </div>
 
+                <!-- Left Bio Paragraphs -->
+                <div class="space-y-4 text-[15.5px] text-[var(--text-color)]">
+                    <p>
+                        Hello, I'm Arafat, a 2nd-year undergraduate student in Computer Science &amp; Engineering at the <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">University of Dhaka (CSEDU)</a>, working toward a career in <strong class="font-medium">robot learning</strong> and <strong class="font-medium">Physical AI</strong>.
+                    </p>
+
+                    <p>
+                        I study <strong class="font-medium">zero-shot generalization in heterogeneous multi-agent systems</strong>—exploring how a team of autonomous robots can dynamically adapt when a new robot with unseen physical capabilities joins, without requiring retraining. My overarching goal is to help make intelligent robots robust, affordable, and accessible, so they can take over dangerous and physically harmful work and reach markets that usually get left out.
+                    </p>
+
+                    <p>
+                        Currently, I am benchmarking the <strong class="font-medium">CASH framework (CoRL 2025)</strong> on CPU-constrained hardware and investigating <strong class="font-medium">Graph Neural Networks (GNNs)</strong> to address communication bottlenecks in decentralized multi-agent coordination. Previously, I studied Nanomaterials Engineering at BUET before shifting my full focus to computer science and embodied intelligence.
+                    </p>
+                </div>
             </div>
 
-            <!-- PROFILE PHOTO -->
+            <!-- CENTERED SOCIAL ICON ROW (al-folio signature footer of bio) -->
+            <div class="mt-10 pt-4 text-center">
+                <div class="flex flex-wrap items-center justify-center gap-6 text-[var(--text-color)]">
+                    <!-- Email -->
+                    <a href="mailto:arafattakim2@gmail.com" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Email">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </a>
 
-            <div class="w-44 h-52 sm:w-52 sm:h-60 flex-shrink-0 mx-auto md:mx-0 overflow-hidden rounded border border-gray-300 shadow-sm bg-gray-100">
+                    <!-- GitHub -->
+                    <a href="https://github.com/ArafatTakim" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="GitHub">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                    </a>
 
-                <img
-                    src="profile.png"
-                    alt="Arafat Rahman Takim"
-                    class="w-full h-full object-cover object-top"
-                    loading="lazy"
-                />
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/arafatrahmantakim/" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </a>
 
+                    <!-- Medium -->
+                    <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Medium">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4.285 7.269a.733.733 0 0 0-.24-.619l-1.77-2.133v-.32h5.498l4.25 9.32 3.736-9.32H21v.319l-1.515 1.451a.45.45 0 0 0-.168.425v10.666a.448.448 0 0 0 .168.425l1.479 1.451v.319h-7.436v-.319l1.529-1.487c.152-.15.152-.195.152-.424V8.401l-4.255 10.815h-.575L5.41 8.401v7.249c-.041.305.06.612.275.833l1.99 2.414v.319H2.32v-.319l1.99-2.414a.971.971 0 0 0 .257-.833V7.269h-.282z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Codeforces -->
+                    <a href="https://codeforces.com/profile/ArafatTakim" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Codeforces">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3zm9 7.5A1.5 1.5 0 0 1 24 12v7.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Personal Site -->
+                    <a href="https://arafatrahmantakim.carrd.co/" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Personal Site">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <p class="mt-3 text-xs text-[var(--text-muted)]">
+                    Always happy to discuss potential research collaborations in RL, Multi-Agent Systems, and World Models.
+                </p>
             </div>
-
         </header>
 
-
-        <!-- RESEARCH -->
-
+        <!-- RESEARCH & EXPLORATION -->
         <section id="research">
+            <h2 class="academic-heading">research &amp; exploration</h2>
 
-            <h2 class="academic-heading">Research & Exploration</h2>
-
-            <p class="text-gray-800 leading-relaxed mb-4">
-                My primary research focuses on <strong>zero-shot generalization in heterogeneous multi-agent systems</strong>—exploring how a team of autonomous robots can dynamically adapt when a new robot with unseen physical capabilities joins, without requiring retraining.
-            </p>
-
-            <div class="space-y-4 text-sm sm:text-base">
-
-                <div class="border-l-2 border-blue-600 pl-4 py-1">
-
-                    <h3 class="font-semibold text-gray-900 text-base sm:text-lg">
+            <div class="space-y-5 text-[15px]">
+                <div class="pl-4 border-l-2 border-[var(--accent-color)]">
+                    <h3 class="font-medium text-[var(--text-color)] text-base">
                         Zero-Shot Generalization in Heterogeneous Multi-Agent Systems
                     </h3>
-
-                    <p class="text-gray-700 mt-1">
+                    <p class="text-[var(--text-muted)] mt-1">
                         Designing adaptive policies for heterogeneous robot teams to seamlessly integrate novel agents without full multi-agent retraining cycles.
                     </p>
-
                 </div>
 
-                <div class="border-l-2 border-gray-300 pl-4 py-1">
-
-                    <h3 class="font-semibold text-gray-900">
+                <div class="pl-4 border-l-2 border-[var(--border-color)]">
+                    <h3 class="font-medium text-[var(--text-color)] text-base">
                         CASH Framework (CoRL 2025) Benchmarking
                     </h3>
-
-                    <p class="text-gray-700 mt-1">
-                        Configured and ran the CASH framework architecture on a CPU-only constrained machine environment.
+                    <p class="text-[var(--text-muted)] mt-1">
+                        Configured and benchmarked the CASH framework architecture on a CPU-only constrained machine environment.
                     </p>
-
                 </div>
 
-                <div class="border-l-2 border-gray-300 pl-4 py-1">
-
-                    <h3 class="font-semibold text-gray-900">
+                <div class="pl-4 border-l-2 border-[var(--border-color)]">
+                    <h3 class="font-medium text-[var(--text-color)] text-base">
                         Graph Neural Networks (GNNs) for Communication Efficiency
                     </h3>
-
-                    <p class="text-gray-700 mt-1">
+                    <p class="text-[var(--text-muted)] mt-1">
                         Studying Graph Neural Networks to tackle the <em>"lossy communication"</em> bottleneck identified in the CASH framework architecture.
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- RESEARCH INTERESTS -->
-
-            <div class="mt-5">
-
-                <span class="text-sm font-semibold text-gray-800 block mb-1">
-                    Research Interests:
-                </span>
-
-                <p class="text-sm text-gray-700 mb-3">
-                    Generalizable Intelligence for Heterogeneous Autonomous Systems, Robot Intelligence, Autonomous Robots, Reinforcement Learning (RL), Multi-Agent Systems (MAS), World Models.
+            <div class="mt-6 pt-4 border-t border-[var(--border-color)]/60">
+                <p class="text-sm text-[var(--text-color)] mb-3">
+                    <span class="font-medium">Research Interests:</span>
+                    <span class="text-[var(--text-muted)]">Generalizable Intelligence for Heterogeneous Autonomous Systems, Robot Intelligence, Autonomous Robots, Reinforcement Learning (RL), Multi-Agent Systems (MAS), World Models.</span>
                 </p>
-
-                <span class="text-sm font-semibold text-gray-800 block mb-2">
-                    Tools & Frameworks:
-                </span>
 
                 <div>
                     <span class="tech-tag">Python</span>
@@ -224,241 +280,243 @@
                     <span class="tech-tag">C / C++</span>
                     <span class="tech-tag">Graph Neural Networks</span>
                 </div>
-
             </div>
-
         </section>
 
+        <!-- SELECTED WRITING -->
+        <section id="writing">
+            <h2 class="academic-heading">selected writing</h2>
+
+            <ul class="space-y-3.5 text-[15px]">
+                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                    <span class="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider shrink-0">[Medium]</span>
+                    <div>
+                        <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
+                            Imitation Learning vs. Reinforcement Learning for Physical AI
+                        </a>
+                        <span class="text-[var(--text-muted)]"> — Comparing sample efficiency and real-world transferability.</span>
+                    </div>
+                </li>
+
+                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                    <span class="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider shrink-0">[Medium]</span>
+                    <div>
+                        <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
+                            Shifts in Robot Intelligence
+                        </a>
+                        <span class="text-[var(--text-muted)]"> — Exploring the transition from classical control to foundation world models.</span>
+                    </div>
+                </li>
+
+                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                    <span class="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider shrink-0">[Medium]</span>
+                    <div>
+                        <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
+                            2D Psychological &amp; Horror Game Mechanics Analysis
+                        </a>
+                        <span class="text-[var(--text-muted)]"> — Technical breakdown of atmosphere and system design.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
         <!-- EDUCATION -->
-
         <section id="education">
+            <h2 class="academic-heading">education</h2>
 
-            <h2 class="academic-heading">Education</h2>
+            <div class="space-y-4 text-[15px]">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <div class="font-medium text-[var(--text-color)]">B.Sc. in Computer Science &amp; Engineering</div>
+                        <div class="text-[var(--text-muted)] text-sm">University of Dhaka (CSEDU) • CGPA 3.47/4.00 (up to 1st year)</div>
+                    </div>
+                    <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2025 – Present</div>
+                </div>
 
-            <div class="overflow-x-auto">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <div class="font-medium text-[var(--text-color)]">B.Sc. in Nanomaterials Engineering</div>
+                        <div class="text-[var(--text-muted)] text-sm italic">BUET • Dropped out (Shifted focus to CSE)</div>
+                    </div>
+                    <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2025</div>
+                </div>
 
-                <table class="w-full text-left text-sm border-collapse">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <div class="font-medium text-[var(--text-color)]">Higher Secondary Certificate (HSC)</div>
+                        <div class="text-[var(--text-muted)] text-sm">Govt Science College • GPA 5.00 (General Scholarship)</div>
+                    </div>
+                    <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2023 – 2024</div>
+                </div>
 
-                    <thead>
-                        <tr class="border-b border-gray-300 text-gray-700 font-semibold">
-                            <th class="py-2 pr-4">Degree</th>
-                            <th class="py-2 px-4">Institute</th>
-                            <th class="py-2 px-4">Year</th>
-                            <th class="py-2 pl-4">Details</th>
-                        </tr>
-                    </thead>
-
-                    <tbody class="divide-y divide-gray-200 text-gray-800">
-
-                        <tr>
-                            <td class="py-3 pr-4 font-medium">
-                                B.Sc. in Computer Science & Engineering
-                            </td>
-                            <td class="py-3 px-4">University of Dhaka (CSEDU)</td>
-                            <td class="py-3 px-4 whitespace-nowrap">2025 – Present</td>
-                            <td class="py-3 pl-4 text-gray-600">CGPA 3.47/4.00 (up to 1st year)</td>
-                        </tr>
-
-                        <tr>
-                            <td class="py-3 pr-4 font-medium">
-                                B.Sc. in Nanomaterials Engineering
-                            </td>
-                            <td class="py-3 px-4">BUET</td>
-                            <td class="py-3 px-4 whitespace-nowrap">2025</td>
-                            <td class="py-3 pl-4 text-gray-500 italic">
-                                Dropped out (Shifted focus to CSE)
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="py-3 pr-4 font-medium">
-                                Higher Secondary Certificate (HSC)
-                            </td>
-                            <td class="py-3 px-4">Govt Science College</td>
-                            <td class="py-3 px-4 whitespace-nowrap">2023 – 2024</td>
-                            <td class="py-3 pl-4 text-gray-600">
-                                GPA 5.00 (General Scholarship)
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="py-3 pr-4 font-medium">
-                                Secondary School Certificate (SSC)
-                            </td>
-                            <td class="py-3 px-4">Sherebangla Nagar Govt Boys' High School</td>
-                            <td class="py-3 px-4 whitespace-nowrap">2015 – 2022</td>
-                            <td class="py-3 pl-4 text-gray-600">GPA 5.00</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <div class="font-medium text-[var(--text-color)]">Secondary School Certificate (SSC)</div>
+                        <div class="text-[var(--text-muted)] text-sm">Sherebangla Nagar Govt Boys' High School • GPA 5.00</div>
+                    </div>
+                    <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2015 – 2022</div>
+                </div>
             </div>
-
         </section>
 
-
-        <!-- WRITING -->
-
-        <section id="writing">
-
-            <h2 class="academic-heading">Selected Writing & Posts</h2>
-
-            <p class="text-gray-700 text-sm mb-4">
-                I regularly write on Medium regarding Physical AI, robotics paradigms, and computational topics:
-            </p>
-
-            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-gray-800">
-
-                <li>
-                    <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
-                        Imitation Learning vs. Reinforcement Learning for Physical AI
-                    </a>
-                    <span class="text-gray-600 text-sm">
-                        — Comparing sample efficiency and real-world transferability.
-                    </span>
-                </li>
-
-                <li>
-                    <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
-                        Shifts in Robot Intelligence
-                    </a>
-                    <span class="text-gray-600 text-sm">
-                        — Exploring transition from classical control to foundation world models.
-                    </span>
-                </li>
-
-                <li>
-                    <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
-                        2D Psychological & Horror Game Mechanics Analysis
-                    </a>
-                    <span class="text-gray-600 text-sm">
-                        — Personal technical breakdown of atmosphere and system design.
-                    </span>
-                </li>
-
-            </ul>
-
-        </section>
-
-
-        <!-- EXPERIENCE -->
-
+        <!-- EXPERIENCE & LEADERSHIP -->
         <section id="experience">
+            <h2 class="academic-heading">experience &amp; leadership</h2>
 
-            <h2 class="academic-heading">Experience & Campus Leadership</h2>
-
-            <ul class="space-y-3 text-sm sm:text-base text-gray-800">
-
-                <li class="flex flex-col sm:flex-row sm:justify-between">
+            <div class="space-y-3 text-[15px]">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
                     <div>
-                        <strong>Freelance Private Tutor (Math & Physics)</strong>
-                        <span class="block sm:inline text-gray-600 text-sm">
-                            — High School Level
-                        </span>
+                        <span class="font-medium text-[var(--text-color)]">Freelance Private Tutor (Math &amp; Physics)</span>
+                        <span class="text-[var(--text-muted)] text-sm"> — High School Level</span>
                     </div>
-                    <span class="text-gray-500 text-xs sm:text-sm whitespace-nowrap">
-                        2025 – Present
-                    </span>
-                </li>
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">2025 – Present</span>
+                </div>
 
-                <li class="flex flex-col sm:flex-row sm:justify-between">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
                     <div>
-                        <strong>31st Batch Representative</strong>
-                        <span class="block sm:inline text-gray-600 text-sm">
-                            — CSEDU Students' Club
-                        </span>
+                        <span class="font-medium text-[var(--text-color)]">31st Batch Representative</span>
+                        <span class="text-[var(--text-muted)] text-sm"> — CSEDU Students' Club</span>
                     </div>
-                    <span class="text-gray-500 text-xs sm:text-sm whitespace-nowrap">
-                        Sep 2025 – Present
-                    </span>
-                </li>
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">Sep 2025 – Present</span>
+                </div>
 
-                <li class="flex flex-col sm:flex-row sm:justify-between">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
                     <div>
-                        <strong>General Member</strong>
-                        <span class="block sm:inline text-gray-600 text-sm">
-                            — Dhaka University Career Club
-                        </span>
+                        <span class="font-medium text-[var(--text-color)]">General Member</span>
+                        <span class="text-[var(--text-muted)] text-sm"> — Dhaka University Career Club</span>
                     </div>
-                    <span class="text-gray-500 text-xs sm:text-sm whitespace-nowrap">
-                        Aug 2025 – Present
-                    </span>
-                </li>
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">Aug 2025 – Present</span>
+                </div>
 
-                <li class="flex flex-col sm:flex-row sm:justify-between">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
                     <div>
-                        <strong>General Member</strong>
-                        <span class="block sm:inline text-gray-600 text-sm">
-                            — Dhaka University IT Society (DUITS)
-                        </span>
+                        <span class="font-medium text-[var(--text-color)]">General Member</span>
+                        <span class="text-[var(--text-muted)] text-sm"> — Dhaka University IT Society (DUITS)</span>
                     </div>
-                    <span class="text-gray-500 text-xs sm:text-sm whitespace-nowrap">
-                        Active 2026
-                    </span>
-                </li>
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">Active 2026</span>
+                </div>
 
-                <li class="flex flex-col sm:flex-row sm:justify-between">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
                     <div>
-                        <strong>General Member</strong>
-                        <span class="block sm:inline text-gray-600 text-sm">
-                            — Bishwo Shahitto Kendro
-                        </span>
+                        <span class="font-medium text-[var(--text-color)]">General Member</span>
+                        <span class="text-[var(--text-muted)] text-sm"> — Bishwo Shahitto Kendro</span>
                     </div>
-                    <span class="text-gray-500 text-xs sm:text-sm whitespace-nowrap">
-                        2018 – 2021
-                    </span>
-                </li>
-
-            </ul>
-
-        </section>
-
-
-        <!-- CERTIFICATIONS -->
-
-        <section id="certifications">
-
-            <h2 class="academic-heading">Certifications & Competitions</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-800">
-
-                <div>• <strong>Battle of Brains</strong> — CSEDU (Jun 2026)</div>
-
-                <div>• <strong>LLM Inference, APIs & Scalable Deployment</strong> — DU (Jun 2026)</div>
-
-                <div>• <strong>Intro to Machine Learning</strong> — Kaggle (Mar 2026)</div>
-
-                <div>• <strong>Aspire Leaders Program</strong> — Cohort 5, Aspire Institute (Dec 2025)</div>
-
-                <div>• <strong>ChromeOS for Education</strong> — Google (Dec 2025)</div>
-
-                <div>• <strong>Monitoring Air Pollution Effects (LRTAP)</strong> — United Nations (Dec 2025)</div>
-
-                <div>• <strong>Insight 2.0 Datathon</strong> — ISRT Students' Club (Oct 2025)</div>
-
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">2018 – 2021</span>
+                </div>
             </div>
-
         </section>
 
+        <!-- CERTIFICATIONS & COMPETITIONS -->
+        <section id="certifications">
+            <h2 class="academic-heading">certifications &amp; competitions</h2>
 
-        <!-- FOOTER -->
-
-        <footer class="mt-16 pt-6 border-t border-gray-200 text-center text-xs text-gray-500 pb-8">
-
-            <p>
-                © Arafat Rahman Takim — Department of Computer Science & Engineering, University of Dhaka
-            </p>
-
-            <p class="mt-1">
-                Open to research collaborations and mentorship in RL, Multi-Agent Systems, and World Models.
-            </p>
-
-        </footer>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
+                <div>• <span class="font-medium">Battle of Brains</span> — CSEDU <span class="text-[var(--text-muted)]">(Jun 2026)</span></div>
+                <div>• <span class="font-medium">LLM Inference, APIs &amp; Scalable Deployment</span> — DU <span class="text-[var(--text-muted)]">(Jun 2026)</span></div>
+                <div>• <span class="font-medium">Intro to Machine Learning</span> — Kaggle <span class="text-[var(--text-muted)]">(Mar 2026)</span></div>
+                <div>• <span class="font-medium">Aspire Leaders Program</span> — Cohort 5, Aspire Institute <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
+                <div>• <span class="font-medium">ChromeOS for Education</span> — Google <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
+                <div>• <span class="font-medium">Monitoring Air Pollution Effects (LRTAP)</span> — UN <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
+                <div>• <span class="font-medium">Insight 2.0 Datathon</span> — ISRT Students' Club <span class="text-[var(--text-muted)]">(Oct 2025)</span></div>
+            </div>
+        </section>
 
     </main>
 
+    <!-- FOOTER -->
+    <footer class="border-t border-[var(--border-color)] py-6 text-center text-xs text-[var(--text-muted)]">
+        <div class="max-w-[820px] mx-auto px-5">
+            © Copyright 2026 Arafat Rahman Takim. Powered by HTML &amp; Tailwind CSS.
+        </div>
+    </footer>
+
+    <!-- QUICK SEARCH MODAL (Ctrl + K) -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-start justify-center pt-24 px-4">
+        <div class="bg-[var(--bg-color)] border border-[var(--border-color)] rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+            <div class="flex items-center px-4 py-3 border-b border-[var(--border-color)]">
+                <svg class="w-4 h-4 text-[var(--text-muted)] mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="search-input" type="text" placeholder="Jump to section..." class="w-full bg-transparent text-sm text-[var(--text-color)] focus:outline-none" />
+                <button id="close-search" class="text-xs text-[var(--text-muted)] hover:text-[var(--text-color)] ml-2">ESC</button>
+            </div>
+            <div id="search-results" class="p-2 text-sm divide-y divide-[var(--border-color)]/50">
+                <a href="#about" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">About &amp; Bio</a>
+                <a href="#research" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Research &amp; Exploration</a>
+                <a href="#writing" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Selected Writing</a>
+                <a href="#education" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Education</a>
+                <a href="#experience" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Experience &amp; Leadership</a>
+                <a href="#certifications" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Certifications &amp; Competitions</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        function updateIcons() {
+            const isDark = htmlEl.classList.contains('dark');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+        updateIcons();
+
+        themeBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            updateIcons();
+        });
+
+        // Ctrl+K Quick Navigation Modal
+        const searchModal = document.getElementById('search-modal');
+        const searchBtn = document.getElementById('search-btn');
+        const closeSearch = document.getElementById('close-search');
+        const searchInput = document.getElementById('search-input');
+        const searchItems = document.querySelectorAll('.search-item');
+
+        function openModal() {
+            searchModal.classList.remove('hidden');
+            searchInput.value = '';
+            searchItems.forEach(item => item.classList.remove('hidden'));
+            searchInput.focus();
+        }
+
+        function closeModal() {
+            searchModal.classList.add('hidden');
+        }
+
+        searchBtn.addEventListener('click', openModal);
+        closeSearch.addEventListener('click', closeModal);
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) closeModal();
+        });
+
+        searchItems.forEach(item => item.addEventListener('click', closeModal));
+
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            searchItems.forEach(item => {
+                item.classList.toggle('hidden', !item.textContent.toLowerCase().includes(q));
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                searchModal.classList.contains('hidden') ? openModal() : closeModal();
+            } else if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
 </body>
 </html>
