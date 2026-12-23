@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Arafat Rahman Takim, Computer Science student at the University of Dhaka, interested in robot learning, Physical AI, and autonomous systems.">
+    <meta name="description" content="Arafat Rahman Takim — Undergraduate Researcher & Systems Engineer at the University of Dhaka, interested in robot learning, heterogeneous multi-agent systems, and GPU-accelerated computing.">
 
-    <title>Arafat Rahman Takim | Academic Homepage</title>
+    <title>Arafat Rahman Takim | Research &amp; Systems Portfolio</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Inter & Roboto -->
+    <!-- Google Fonts: Roboto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
@@ -31,6 +31,10 @@
             --accent-color: #d98236;
             --border-color: #2c2c2e;
             --card-bg: #252528;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -58,8 +62,9 @@
         .nav-link {
             text-decoration: none;
             color: var(--text-color);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 400;
+            white-space: nowrap;
         }
 
         .nav-link:hover, .nav-link.active {
@@ -67,7 +72,7 @@
         }
 
         .academic-heading {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 500;
             color: var(--text-color);
             border-bottom: 1px solid var(--border-color);
@@ -82,71 +87,96 @@
             background-color: var(--card-bg);
             color: var(--text-color);
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
-            padding: 0.15rem 0.55rem;
+            font-size: 0.78rem;
+            padding: 0.15rem 0.5rem;
             border-radius: 4px;
             border: 1px solid var(--border-color);
             margin-right: 0.35rem;
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.4rem;
         }
 
-        html {
-            scroll-behavior: smooth;
+        .status-badge {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.12rem 0.45rem;
+            border-radius: 3px;
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            background-color: var(--bg-color);
+            white-space: nowrap;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.15rem 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-color);
         }
     </style>
 </head>
 
 <body class="antialiased selection:bg-[#b5651d]/20">
 
-    <!-- TOP NAVIGATION BAR (al-folio style) -->
+    <!-- TOP NAVIGATION BAR -->
     <nav class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-color)]/90 border-b border-[var(--border-color)]">
-        <div class="max-w-[820px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-end gap-5 sm:gap-6 text-sm">
-            <a href="#about" class="nav-link active">about</a>
-            <a href="#research" class="nav-link">research</a>
-            <a href="#writing" class="nav-link">writing</a>
-            <a href="#education" class="nav-link">education</a>
-            <a href="#experience" class="nav-link">experience</a>
+        <div class="max-w-[820px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="#about" class="nav-link font-medium hidden sm:inline">Arafat Takim</a>
 
-            <!-- Ctrl+K Search Trigger -->
-            <button id="search-btn" type="button" class="flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent-color)] transition-colors cursor-pointer" title="Search page">
-                <span class="font-mono">ctrl k</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.3-4.3"></path>
-                </svg>
-            </button>
+            <div class="flex items-center justify-end gap-3.5 sm:gap-5 text-sm overflow-x-auto w-full sm:w-auto">
+                <a href="#about" class="nav-link active">about</a>
+                <a href="#interests" class="nav-link">interests</a>
+                <a href="#research" class="nav-link">research</a>
+                <a href="#engineering" class="nav-link">engineering</a>
+                <a href="#skills" class="nav-link">skills</a>
+                <a href="#writing" class="nav-link">writing</a>
+                <a href="#education" class="nav-link">education</a>
+                <a href="#contact" class="nav-link">contact</a>
 
-            <!-- Theme Toggle -->
-            <button id="theme-toggle" type="button" class="text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors cursor-pointer" title="Toggle theme" aria-label="Toggle dark mode">
-                <!-- Sun icon (shown in dark mode) -->
-                <svg id="sun-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
-                </svg>
-                <!-- Moon/Sun-dot icon (shown in light mode) -->
-                <svg id="moon-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                </svg>
-            </button>
+                <!-- Ctrl+K Search Trigger -->
+                <button id="search-btn" type="button" class="hidden md:flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent-color)] transition-colors cursor-pointer shrink-0" title="Search page (Ctrl+K)" aria-label="Search page">
+                    <span class="font-mono">ctrl k</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" type="button" class="text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors cursor-pointer shrink-0" title="Toggle theme" aria-label="Toggle dark mode">
+                    <svg id="sun-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                    </svg>
+                    <svg id="moon-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </nav>
 
     <main id="about" class="max-w-[820px] mx-auto px-5 sm:px-8 pt-10 pb-16">
 
-        <!-- HERO / ABOUT SECTION -->
+        <!-- A. HERO / ABOUT SECTION -->
         <header class="mb-10">
-            <!-- Name & Subtitle -->
             <div class="mb-7">
                 <h1 class="text-3xl sm:text-[2.5rem] tracking-tight text-[var(--text-color)] leading-tight">
                     <span class="font-bold">Arafat</span> <span class="font-light">Rahman Takim</span>
                 </h1>
                 <p class="text-sm text-[var(--text-muted)] mt-1 font-normal">
-                    Undergraduate Student, <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">Computer Science &amp; Engineering</a>, University of Dhaka
+                    Undergraduate Student | Computer Science &amp; Engineering | <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">University of Dhaka</a>
                 </p>
             </div>
 
-            <!-- Two-Column Bio + Right-Floated Profile Photo -->
             <div class="clearfix">
-                <!-- Right Profile Card -->
+                <!-- Profile Photo -->
                 <div class="w-48 sm:w-56 mx-auto mb-6 sm:float-right sm:ml-8 sm:mb-4">
                     <div class="overflow-hidden rounded shadow-sm border border-[var(--border-color)] bg-[var(--card-bg)] aspect-[4/4.6]">
                         <img
@@ -162,128 +192,316 @@
                     </div>
                 </div>
 
-                <!-- Left Bio Paragraphs -->
+                <!-- Intro Bio -->
                 <div class="space-y-4 text-[15.5px] text-[var(--text-color)]">
                     <p>
-                        Hello, I'm Arafat, a 2nd-year undergraduate student in Computer Science &amp; Engineering at the <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">University of Dhaka (CSEDU)</a>, working toward a career in <strong class="font-medium">robot learning</strong> and <strong class="font-medium">Physical AI</strong>.
+                        I am an undergraduate student interested in building <strong class="font-medium">generalizable and energy-efficient intelligence for autonomous systems</strong>. My current interests lie in <strong class="font-medium">robot learning</strong>, <strong class="font-medium">heterogeneous multi-agent coordination</strong>, and <strong class="font-medium">GPU-accelerated computing</strong>.
                     </p>
 
                     <p>
-                        I study <strong class="font-medium">zero-shot generalization in heterogeneous multi-agent systems</strong>—exploring how a team of autonomous robots can dynamically adapt when a new robot with unseen physical capabilities joins, without requiring retraining. My overarching goal is to help make intelligent robots robust, affordable, and accessible, so they can take over dangerous and physically harmful work and reach markets that usually get left out.
+                        I am a second-year B.Sc. student in Computer Science &amp; Engineering at the <a href="https://www.du.ac.bd/" target="_blank" rel="noopener noreferrer">University of Dhaka (CSEDU)</a>. Through ongoing research exploration and systems engineering projects, I focus on understanding how multi-agent teams can adapt to unseen agent capabilities under realistic computational constraints.
                     </p>
 
-                    <p>
-                        Currently, I am benchmarking the <strong class="font-medium">CASH framework (CoRL 2025)</strong> on CPU-constrained hardware and investigating <strong class="font-medium">Graph Neural Networks (GNNs)</strong> to address communication bottlenecks in decentralized multi-agent coordination. Previously, I studied Nanomaterials Engineering at BUET before shifting my full focus to computer science and embodied intelligence.
+                    <p class="text-sm text-[var(--text-muted)]">
+                        <strong class="font-medium text-[var(--text-color)]">Focus Areas:</strong>
+                        Robot Learning &middot; Physical AI &middot; Heterogeneous Multi-Agent Systems &middot; Zero-Shot Generalization &middot; GPU-Accelerated Computing &middot; Energy-Efficient Autonomous Systems
                     </p>
                 </div>
             </div>
 
-            <!-- CENTERED SOCIAL ICON ROW (al-folio signature footer of bio) -->
+            <!-- Action / Social Row -->
             <div class="mt-10 pt-4 text-center">
                 <div class="flex flex-wrap items-center justify-center gap-6 text-[var(--text-color)]">
                     <!-- Email -->
                     <a href="mailto:arafattakim2@gmail.com" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Email">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
                         </svg>
                     </a>
 
                     <!-- GitHub -->
                     <a href="https://github.com/ArafatTakim" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="GitHub">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                         </svg>
                     </a>
 
                     <!-- LinkedIn -->
                     <a href="https://www.linkedin.com/in/arafatrahmantakim/" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="LinkedIn">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                         </svg>
                     </a>
 
                     <!-- Medium -->
                     <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Medium">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M4.285 7.269a.733.733 0 0 0-.24-.619l-1.77-2.133v-.32h5.498l4.25 9.32 3.736-9.32H21v.319l-1.515 1.451a.45.45 0 0 0-.168.425v10.666a.448.448 0 0 0 .168.425l1.479 1.451v.319h-7.436v-.319l1.529-1.487c.152-.15.152-.195.152-.424V8.401l-4.255 10.815h-.575L5.41 8.401v7.249c-.041.305.06.612.275.833l1.99 2.414v.319H2.32v-.319l1.99-2.414a.971.971 0 0 0 .257-.833V7.269h-.282z"/>
                         </svg>
                     </a>
 
                     <!-- Codeforces -->
                     <a href="https://codeforces.com/profile/ArafatTakim" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Codeforces">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3zm9 7.5A1.5 1.5 0 0 1 24 12v7.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3z"/>
                         </svg>
                     </a>
 
                     <!-- Personal Site -->
                     <a href="https://arafatrahmantakim.carrd.co/" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent-color)] transition-colors" title="Personal Site">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="2" y1="12" x2="22" y2="12"></line>
                             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                         </svg>
                     </a>
                 </div>
-
+                <!-- Optional CV link: uncomment once a CV PDF exists in your repository
+                <div class="mt-3">
+                    <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-mono">Download CV (PDF)</a>
+                </div>
+                -->
                 <p class="mt-3 text-xs text-[var(--text-muted)]">
-                    Always happy to discuss potential research collaborations in RL, Multi-Agent Systems, and World Models.
+                    Always happy to discuss research ideas in Robot Learning, Multi-Agent Systems, and GPU Computing.
                 </p>
             </div>
         </header>
 
-        <!-- RESEARCH & EXPLORATION -->
-        <section id="research">
-            <h2 class="academic-heading">research &amp; exploration</h2>
+        <!-- B. RESEARCH INTERESTS -->
+        <section id="interests">
+            <h2 class="academic-heading">research interests</h2>
 
-            <div class="space-y-5 text-[15px]">
-                <div class="pl-4 border-l-2 border-[var(--accent-color)]">
-                    <h3 class="font-medium text-[var(--text-color)] text-base">
-                        Zero-Shot Generalization in Heterogeneous Multi-Agent Systems
-                    </h3>
-                    <p class="text-[var(--text-muted)] mt-1">
-                        Designing adaptive policies for heterogeneous robot teams to seamlessly integrate novel agents without full multi-agent retraining cycles.
-                    </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14.5px]">
+                <div class="project-card">
+                    <h3 class="font-medium text-[var(--text-color)] mb-1.5">1. Generalizable Robot Intelligence</h3>
+                    <ul class="list-disc list-inside text-[var(--text-muted)] space-y-1 text-sm">
+                        <li>Zero-shot generalization</li>
+                        <li>Adaptation to unseen agent capabilities</li>
+                        <li>Generalizable policies</li>
+                    </ul>
                 </div>
 
-                <div class="pl-4 border-l-2 border-[var(--border-color)]">
-                    <h3 class="font-medium text-[var(--text-color)] text-base">
-                        CASH Framework (CoRL 2025) Benchmarking
-                    </h3>
-                    <p class="text-[var(--text-muted)] mt-1">
-                        Configured and benchmarked the CASH framework architecture on a CPU-only constrained machine environment.
-                    </p>
+                <div class="project-card">
+                    <h3 class="font-medium text-[var(--text-color)] mb-1.5">2. Multi-Agent Systems</h3>
+                    <ul class="list-disc list-inside text-[var(--text-muted)] space-y-1 text-sm">
+                        <li>Heterogeneous multi-agent coordination</li>
+                        <li>Decentralized decision-making</li>
+                        <li>Cooperative reinforcement learning</li>
+                    </ul>
                 </div>
 
-                <div class="pl-4 border-l-2 border-[var(--border-color)]">
-                    <h3 class="font-medium text-[var(--text-color)] text-base">
-                        Graph Neural Networks (GNNs) for Communication Efficiency
-                    </h3>
-                    <p class="text-[var(--text-muted)] mt-1">
-                        Studying Graph Neural Networks to tackle the <em>"lossy communication"</em> bottleneck identified in the CASH framework architecture.
-                    </p>
+                <div class="project-card">
+                    <h3 class="font-medium text-[var(--text-color)] mb-1.5">3. Robot Learning &amp; Physical AI</h3>
+                    <ul class="list-disc list-inside text-[var(--text-muted)] space-y-1 text-sm">
+                        <li>Reinforcement learning</li>
+                        <li>World models</li>
+                        <li>Embodied intelligence</li>
+                    </ul>
                 </div>
-            </div>
 
-            <div class="mt-6 pt-4 border-t border-[var(--border-color)]/60">
-                <p class="text-sm text-[var(--text-color)] mb-3">
-                    <span class="font-medium">Research Interests:</span>
-                    <span class="text-[var(--text-muted)]">Generalizable Intelligence for Heterogeneous Autonomous Systems, Robot Intelligence, Autonomous Robots, Reinforcement Learning (RL), Multi-Agent Systems (MAS), World Models.</span>
-                </p>
-
-                <div>
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">PyTorch</span>
-                    <span class="tech-tag">JAX</span>
-                    <span class="tech-tag">MuJoCo</span>
-                    <span class="tech-tag">Git</span>
-                    <span class="tech-tag">C / C++</span>
-                    <span class="tech-tag">Graph Neural Networks</span>
+                <div class="project-card">
+                    <h3 class="font-medium text-[var(--text-color)] mb-1.5">4. Efficient Autonomous Systems</h3>
+                    <ul class="list-disc list-inside text-[var(--text-muted)] space-y-1 text-sm">
+                        <li>GPU-accelerated simulation</li>
+                        <li>Communication-efficient coordination</li>
+                        <li>Computational efficiency</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- SELECTED WRITING -->
+        <!-- C. RESEARCH PROJECTS -->
+        <section id="research">
+            <h2 class="academic-heading">research projects &amp; explorations</h2>
+
+            <div class="space-y-4 text-[15px]">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            CASH Framework Benchmarking
+                        </h3>
+                        <span class="status-badge">Ongoing</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px] mb-3">
+                        Exploring and benchmarking the Cooperative Agent Strategy Heterogeneity (CASH) framework for heterogeneous multi-agent coordination. Investigating its implementation, experimental behavior, and potential limitations under constrained computational resources.
+                    </p>
+                    <div>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Multi-Agent Reinforcement Learning</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            Zero-Shot Generalization in Heterogeneous Multi-Agent Systems
+                        </h3>
+                        <span class="status-badge">Research Exploration</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px]">
+                        Exploring how an existing multi-agent team can adapt when a new agent with previously unseen physical capabilities joins the team, without requiring complete policy retraining.
+                    </p>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            GPU-Accelerated Simulation of Heterogeneous Multi-Agent Systems
+                        </h3>
+                        <span class="status-badge">Ongoing / Experimental</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px] mb-3">
+                        Developing foundational GPU computing implementations for large-scale multi-agent robotic simulation, with an emphasis on parallel computation and memory efficiency.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">CUDA</span>
+                            <span class="tech-tag">GPU Computing</span>
+                        </div>
+                        <a href="https://github.com/ArafatTakim/gpu-robot-sim" target="_blank" rel="noopener noreferrer" class="text-xs font-mono">
+                            GitHub &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            GNN-Based Communication Efficiency in Multi-Agent Systems
+                        </h3>
+                        <span class="status-badge">Research Exploration</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px]">
+                        Studying graph neural network approaches for representing agent interactions and exploring their potential for communication-efficient decentralized coordination.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- D. ENGINEERING PROJECTS -->
+        <section id="engineering">
+            <h2 class="academic-heading">engineering projects</h2>
+
+            <div class="space-y-4 text-[15px]">
+                <!-- MindVault -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            MindVault
+                        </h3>
+                        <span class="status-badge">Software Engineering</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px] mb-3">
+                        A Java-based knowledge management application inspired by graph-oriented note-taking systems. It explores object-oriented software architecture, file-based persistence, graph representations, and analytics.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">JavaFX</span>
+                            <span class="tech-tag">OOP</span>
+                            <span class="tech-tag">Graph Algorithms</span>
+                            <span class="tech-tag">File Persistence</span>
+                        </div>
+                        <!-- TODO: Replace with exact MindVault repository URL after checking GitHub -->
+                        <a href="https://github.com/ArafatTakim" target="_blank" rel="noopener noreferrer" class="text-xs font-mono">
+                            GitHub Profile &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ARM Cortex-M4 -->
+                <article class="project-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-medium text-[var(--text-color)] text-base">
+                            ARM Cortex-M4 Assembly Programming
+                        </h3>
+                        <span class="status-badge">Coursework</span>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-[14.5px] mb-3">
+                        Coursework involving low-level ARM assembly programming, register operations, array manipulation, and search algorithms using Keil MDK-ARM.
+                    </p>
+                    <div>
+                        <span class="tech-tag">ARM Assembly</span>
+                        <span class="tech-tag">Cortex-M4</span>
+                        <span class="tech-tag">Keil MDK-ARM</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- E. TECHNICAL SKILLS -->
+        <section id="skills">
+            <h2 class="academic-heading">technical skills</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14.5px]">
+                <div>
+                    <h3 class="font-medium text-[var(--text-color)] mb-2 text-sm uppercase tracking-wider font-mono text-[var(--text-muted)]">Programming</h3>
+                    <div>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">C / C++</span>
+                        <span class="tech-tag">Java</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-medium text-[var(--text-color)] mb-2 text-sm uppercase tracking-wider font-mono text-[var(--text-muted)]">Machine Learning &amp; AI</h3>
+                    <div>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Reinforcement Learning</span>
+                        <span class="tech-tag">Graph Neural Networks</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-medium text-[var(--text-color)] mb-2 text-sm uppercase tracking-wider font-mono text-[var(--text-muted)]">Systems &amp; Computing</h3>
+                    <div>
+                        <span class="tech-tag">CUDA</span>
+                        <span class="tech-tag">GPU Computing</span>
+                        <span class="tech-tag">Linux</span>
+                        <span class="tech-tag">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-medium text-[var(--text-color)] mb-2 text-sm uppercase tracking-wider font-mono text-[var(--text-muted)]">Robotics</h3>
+                    <div>
+                        <span class="tech-tag">MuJoCo</span>
+                        <span class="tech-tag">Multi-Agent Systems</span>
+                        <span class="tech-tag">Robot Learning</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. TECHNICAL COURSEWORK & EXPLORATION -->
+        <section id="coursework">
+            <h2 class="academic-heading">technical coursework &amp; exploration</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-[14.5px] text-[var(--text-muted)] mb-4">
+                <div>&bull; Data Structures and Algorithms</div>
+                <div>&bull; Object-Oriented Programming</div>
+                <div>&bull; Computer Architecture and Microprocessors</div>
+                <div>&bull; Differential Equations</div>
+                <div>&bull; Data and Telecommunications</div>
+                <div>&bull; ARM Assembly Programming</div>
+                <div>&bull; Java Socket Programming</div>
+            </div>
+
+            <p class="text-[14.5px] text-[var(--text-color)]">
+                <span class="font-medium">Competitive Programming:</span>
+                <span class="text-[var(--text-muted)]">
+                    Regular algorithmic problem-solving practice on <a href="https://codeforces.com/profile/ArafatTakim" target="_blank" rel="noopener noreferrer">Codeforces (ArafatTakim)</a>.
+                </span>
+            </p>
+        </section>
+
+        <!-- G. SELECTED WRITING -->
         <section id="writing">
             <h2 class="academic-heading">selected writing</h2>
 
@@ -307,20 +525,26 @@
                         <span class="text-[var(--text-muted)]"> — Exploring the transition from classical control to foundation world models.</span>
                     </div>
                 </li>
-
-                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                    <span class="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider shrink-0">[Medium]</span>
-                    <div>
-                        <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
-                            2D Psychological &amp; Horror Game Mechanics Analysis
-                        </a>
-                        <span class="text-[var(--text-muted)]"> — Technical breakdown of atmosphere and system design.</span>
-                    </div>
-                </li>
             </ul>
+
+            <!-- Optional Personal Writing -->
+            <div class="mt-6 pt-4 border-t border-[var(--border-color)]/60">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2.5">Personal Writing</h3>
+                <ul class="space-y-2 text-[14.5px]">
+                    <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                        <span class="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider shrink-0">[Medium]</span>
+                        <div>
+                            <a href="https://medium.com/@arafattakim2" target="_blank" rel="noopener noreferrer" class="font-medium">
+                                2D Psychological &amp; Horror Game Mechanics Analysis
+                            </a>
+                            <span class="text-[var(--text-muted)]"> — Technical breakdown of atmosphere and system design.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </section>
 
-        <!-- EDUCATION -->
+        <!-- H. EDUCATION -->
         <section id="education">
             <h2 class="academic-heading">education</h2>
 
@@ -328,7 +552,7 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
                     <div>
                         <div class="font-medium text-[var(--text-color)]">B.Sc. in Computer Science &amp; Engineering</div>
-                        <div class="text-[var(--text-muted)] text-sm">University of Dhaka (CSEDU) • CGPA 3.47/4.00 (up to 1st year)</div>
+                        <div class="text-[var(--text-muted)] text-sm">University of Dhaka (CSEDU) &bull; CGPA 3.47/4.00 (up to 1st year)</div>
                     </div>
                     <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2025 – Present</div>
                 </div>
@@ -336,7 +560,7 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
                     <div>
                         <div class="font-medium text-[var(--text-color)]">B.Sc. in Nanomaterials Engineering</div>
-                        <div class="text-[var(--text-muted)] text-sm italic">BUET • Dropped out (Shifted focus to CSE)</div>
+                        <div class="text-[var(--text-muted)] text-sm italic">BUET &bull; Former undergraduate student (transitioned to Computer Science &amp; Engineering)</div>
                     </div>
                     <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2025</div>
                 </div>
@@ -344,7 +568,7 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
                     <div>
                         <div class="font-medium text-[var(--text-color)]">Higher Secondary Certificate (HSC)</div>
-                        <div class="text-[var(--text-muted)] text-sm">Govt Science College • GPA 5.00 (General Scholarship)</div>
+                        <div class="text-[var(--text-muted)] text-sm">Govt Science College &bull; GPA 5.00 (General Scholarship)</div>
                     </div>
                     <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2023 – 2024</div>
                 </div>
@@ -352,14 +576,14 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
                     <div>
                         <div class="font-medium text-[var(--text-color)]">Secondary School Certificate (SSC)</div>
-                        <div class="text-[var(--text-muted)] text-sm">Sherebangla Nagar Govt Boys' High School • GPA 5.00</div>
+                        <div class="text-[var(--text-muted)] text-sm">Sherebangla Nagar Govt Boys' High School &bull; GPA 5.00</div>
                     </div>
                     <div class="text-xs font-mono text-[var(--text-muted)] sm:text-right shrink-0">2015 – 2022</div>
                 </div>
             </div>
         </section>
 
-        <!-- EXPERIENCE & LEADERSHIP -->
+        <!-- I. EXPERIENCE & LEADERSHIP -->
         <section id="experience">
             <h2 class="academic-heading">experience &amp; leadership</h2>
 
@@ -395,126 +619,120 @@
                     </div>
                     <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">Active 2026</span>
                 </div>
-
-                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                    <div>
-                        <span class="font-medium text-[var(--text-color)]">General Member</span>
-                        <span class="text-[var(--text-muted)] text-sm"> — Bishwo Shahitto Kendro</span>
-                    </div>
-                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">2018 – 2021</span>
-                </div>
             </div>
         </section>
 
-        <!-- CERTIFICATIONS & COMPETITIONS -->
-        <section id="certifications">
-            <h2 class="academic-heading">certifications &amp; competitions</h2>
+        <!-- J. CONTACT -->
+        <section id="contact">
+            <h2 class="academic-heading">contact</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
-                <div>• <span class="font-medium">Battle of Brains</span> — CSEDU <span class="text-[var(--text-muted)]">(Jun 2026)</span></div>
-                <div>• <span class="font-medium">LLM Inference, APIs &amp; Scalable Deployment</span> — DU <span class="text-[var(--text-muted)]">(Jun 2026)</span></div>
-                <div>• <span class="font-medium">Intro to Machine Learning</span> — Kaggle <span class="text-[var(--text-muted)]">(Mar 2026)</span></div>
-                <div>• <span class="font-medium">Aspire Leaders Program</span> — Cohort 5, Aspire Institute <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
-                <div>• <span class="font-medium">ChromeOS for Education</span> — Google <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
-                <div>• <span class="font-medium">Monitoring Air Pollution Effects (LRTAP)</span> — UN <span class="text-[var(--text-muted)]">(Dec 2025)</span></div>
-                <div>• <span class="font-medium">Insight 2.0 Datathon</span> — ISRT Students' Club <span class="text-[var(--text-muted)]">(Oct 2025)</span></div>
+            <div class="text-[15px] space-y-2 text-[var(--text-muted)]">
+                <p><strong class="font-medium text-[var(--text-color)]">Email:</strong> <a href="mailto:arafattakim2@gmail.com">arafattakim2@gmail.com</a></p>
+                <p><strong class="font-medium text-[var(--text-color)]">GitHub:</strong> <a href="https://github.com/ArafatTakim" target="_blank" rel="noopener noreferrer">github.com/ArafatTakim</a></p>
+                <p><strong class="font-medium text-[var(--text-color)]">Academic Website:</strong> <a href="https://arafattakim.github.io" target="_blank" rel="noopener noreferrer">arafattakim.github.io</a></p>
+                <p><strong class="font-medium text-[var(--text-color)]">Location:</strong> Dept. of CSE, University of Dhaka, Mirpur, Dhaka, Bangladesh</p>
             </div>
         </section>
-
     </main>
 
     <!-- FOOTER -->
     <footer class="border-t border-[var(--border-color)] py-6 text-center text-xs text-[var(--text-muted)]">
-        <div class="max-w-[820px] mx-auto px-5">
-            © Copyright 2026 Arafat Rahman Takim. Powered by HTML &amp; Tailwind CSS.
+        <div class="max-w-[820px] mx-auto px-5 sm:px-8">
+            &copy; 2026 Arafat Rahman Takim. Built with minimal HTML &amp; Tailwind CSS.
         </div>
     </footer>
 
-    <!-- QUICK SEARCH MODAL (Ctrl + K) -->
-    <div id="search-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-start justify-center pt-24 px-4">
-        <div class="bg-[var(--bg-color)] border border-[var(--border-color)] rounded-lg shadow-xl w-full max-w-md overflow-hidden">
-            <div class="flex items-center px-4 py-3 border-b border-[var(--border-color)]">
-                <svg class="w-4 h-4 text-[var(--text-muted)] mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- QUICK SEARCH MODAL (Ctrl+K) -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 bg-black/40 backdrop-blur-xs px-4">
+        <div class="w-full max-w-md rounded-md border border-[var(--border-color)] bg-[var(--bg-color)] shadow-lg overflow-hidden">
+            <div class="flex items-center border-b border-[var(--border-color)] px-3 py-2.5">
+                <svg class="w-4 h-4 text-[var(--text-muted)] mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.3-4.3"></path>
                 </svg>
                 <input id="search-input" type="text" placeholder="Jump to section..." class="w-full bg-transparent text-sm text-[var(--text-color)] focus:outline-none" />
-                <button id="close-search" class="text-xs text-[var(--text-muted)] hover:text-[var(--text-color)] ml-2">ESC</button>
+                <button id="search-close" type="button" class="text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent-color)] ml-2 cursor-pointer">esc</button>
             </div>
-            <div id="search-results" class="p-2 text-sm divide-y divide-[var(--border-color)]/50">
-                <a href="#about" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">About &amp; Bio</a>
-                <a href="#research" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Research &amp; Exploration</a>
-                <a href="#writing" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Selected Writing</a>
-                <a href="#education" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Education</a>
-                <a href="#experience" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Experience &amp; Leadership</a>
-                <a href="#certifications" class="search-item block px-3 py-2 rounded hover:bg-[var(--card-bg)] no-underline">Certifications &amp; Competitions</a>
-            </div>
+            <ul id="search-results" class="max-h-60 overflow-y-auto py-1 text-sm">
+                <li><a href="#about" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">About</a></li>
+                <li><a href="#interests" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Research Interests</a></li>
+                <li><a href="#research" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Research Projects &amp; Explorations</a></li>
+                <li><a href="#engineering" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Engineering Projects</a></li>
+                <li><a href="#skills" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Technical Skills</a></li>
+                <li><a href="#coursework" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Technical Coursework &amp; Exploration</a></li>
+                <li><a href="#writing" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Selected Writing</a></li>
+                <li><a href="#education" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Education</a></li>
+                <li><a href="#experience" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Experience &amp; Leadership</a></li>
+                <li><a href="#contact" class="block px-4 py-2 no-underline hover:bg-[var(--card-bg)]">Contact</a></li>
+            </ul>
         </div>
     </div>
 
     <script>
-        // Theme Toggle Logic
+        // Theme toggle with persistence
         const htmlEl = document.documentElement;
-        const themeBtn = document.getElementById('theme-toggle');
+        const themeToggle = document.getElementById('theme-toggle');
         const sunIcon = document.getElementById('sun-icon');
         const moonIcon = document.getElementById('moon-icon');
 
-        function updateIcons() {
-            const isDark = htmlEl.classList.contains('dark');
+        function applyTheme(isDark) {
+            htmlEl.classList.toggle('dark', isDark);
             sunIcon.classList.toggle('hidden', !isDark);
             moonIcon.classList.toggle('hidden', isDark);
         }
 
-        if (localStorage.getItem('theme') === 'dark') {
-            htmlEl.classList.add('dark');
-        }
-        updateIcons();
+        const savedTheme = localStorage.getItem('theme');
+        applyTheme(savedTheme === 'dark');
 
-        themeBtn.addEventListener('click', () => {
-            htmlEl.classList.toggle('dark');
-            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-            updateIcons();
+        themeToggle.addEventListener('click', () => {
+            const isDark = !htmlEl.classList.contains('dark');
+            applyTheme(isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
         });
 
-        // Ctrl+K Quick Navigation Modal
-        const searchModal = document.getElementById('search-modal');
+        // Ctrl+K Quick Search Modal
         const searchBtn = document.getElementById('search-btn');
-        const closeSearch = document.getElementById('close-search');
+        const searchModal = document.getElementById('search-modal');
         const searchInput = document.getElementById('search-input');
-        const searchItems = document.querySelectorAll('.search-item');
+        const searchClose = document.getElementById('search-close');
+        const searchItems = Array.from(document.querySelectorAll('#search-results li'));
 
-        function openModal() {
+        function openSearch() {
             searchModal.classList.remove('hidden');
+            searchModal.classList.add('flex');
             searchInput.value = '';
-            searchItems.forEach(item => item.classList.remove('hidden'));
-            searchInput.focus();
+            searchItems.forEach(li => li.classList.remove('hidden'));
+            setTimeout(() => searchInput.focus(), 10);
         }
 
-        function closeModal() {
+        function closeSearch() {
             searchModal.classList.add('hidden');
+            searchModal.classList.remove('flex');
         }
 
-        searchBtn.addEventListener('click', openModal);
-        closeSearch.addEventListener('click', closeModal);
+        searchBtn.addEventListener('click', openSearch);
+        searchClose.addEventListener('click', closeSearch);
         searchModal.addEventListener('click', (e) => {
-            if (e.target === searchModal) closeModal();
+            if (e.target === searchModal) closeSearch();
         });
 
-        searchItems.forEach(item => item.addEventListener('click', closeModal));
+        searchItems.forEach(li => {
+            li.querySelector('a').addEventListener('click', closeSearch);
+        });
 
-        searchInput.addEventListener('input', (e) => {
-            const q = e.target.value.toLowerCase();
-            searchItems.forEach(item => {
-                item.classList.toggle('hidden', !item.textContent.toLowerCase().includes(q));
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            searchItems.forEach(li => {
+                li.classList.toggle('hidden', !li.textContent.toLowerCase().includes(q));
             });
         });
 
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
-                searchModal.classList.contains('hidden') ? openModal() : closeModal();
+                openSearch();
             } else if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
-                closeModal();
+                closeSearch();
             }
         });
     </script>
